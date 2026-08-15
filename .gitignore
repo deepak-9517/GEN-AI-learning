@@ -1,0 +1,236 @@
+# =============================================================================
+#  GEN-AI learning — root .gitignore
+#  Covers part-1, part-2 and part-3 (all Python / LangChain projects)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. SECRETS  ***  NEVER COMMIT THESE  ***
+#    Every part has a .env holding real API keys (Mistral, Groq, Google,
+#    HuggingFace, Tavily, OpenWeather). Share `.env.example` instead.
+# -----------------------------------------------------------------------------
+.env
+.env.*
+*.env
+!.env.example
+!.env.sample
+!.env.template
+
+# Streamlit secrets file (same risk as .env)
+.streamlit/secrets.toml
+secrets.toml
+
+# Stray credential / key files
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+client_secret*.json
+
+# -----------------------------------------------------------------------------
+# 2. VIRTUAL ENVIRONMENTS
+#    part-1/.venv, part-2/.venv, part-3/.venv — hundreds of MB, always rebuilt
+#    locally with `uv sync` or `pip install -r requirements.txt`.
+# -----------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.env/
+virtualenv/
+pyvenv.cfg
+CACHEDIR.TAG
+
+# -----------------------------------------------------------------------------
+# 3. PYTHON BYTECODE / BUILD ARTIFACTS
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.py[oc]
+*$py.class
+*.so
+*.pyd
+
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# -----------------------------------------------------------------------------
+# 4. PACKAGE MANAGER / TOOLING CACHES
+#    NOTE: uv.lock and requirements.txt ARE committed on purpose — they pin the
+#    exact dependency versions so another user gets an identical environment.
+# -----------------------------------------------------------------------------
+.uv/
+uv-cache/
+pip-log.txt
+pip-delete-this-directory.txt
+.pip-cache/
+poetry.lock.bak
+Pipfile.lock
+
+# -----------------------------------------------------------------------------
+# 5. GENERATED VECTOR STORES & AI ARTIFACTS
+#    part-2/chroma_langchain_db/ is rebuilt by `python createDatabase.py`.
+#    Embeddings are expensive to regenerate but are derived data, not source.
+# -----------------------------------------------------------------------------
+chroma_langchain_db/
+chroma_db/
+.chroma/
+chroma.sqlite3
+*.sqlite3
+*.sqlite
+*.duckdb
+faiss_index/
+*.faiss
+*.pkl
+*.pickle
+index/
+.langchain.db
+.langgraph_api/
+
+# Model / embedding caches
+.cache/
+.huggingface/
+huggingface/
+transformers_cache/
+sentence_transformers/
+torch_cache/
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+*.h5
+*.ckpt
+*.pt
+*.pth
+
+# LangSmith / tracing output
+.langsmith/
+langsmith_traces/
+
+# -----------------------------------------------------------------------------
+# 6. STREAMLIT
+# -----------------------------------------------------------------------------
+.streamlit/cache/
+.streamlit/runtime/
+
+# -----------------------------------------------------------------------------
+# 7. NOTEBOOKS
+# -----------------------------------------------------------------------------
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+profile_default/
+ipython_config.py
+
+# -----------------------------------------------------------------------------
+# 8. TESTING / COVERAGE / TYPE CHECKING
+# -----------------------------------------------------------------------------
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+nosetests.xml
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# -----------------------------------------------------------------------------
+# 9. IDE / EDITOR
+# -----------------------------------------------------------------------------
+.vscode/
+!.vscode/settings.json.example
+.idea/
+*.iml
+*.iws
+*.ipr
+.spyderproject
+.spyproject
+.ropeproject
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.\#*
+\#*\#
+
+# Claude Code local overrides (keep shared settings.json if you add one)
+.claude/settings.local.json
+
+# -----------------------------------------------------------------------------
+# 10. OPERATING SYSTEM
+# -----------------------------------------------------------------------------
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.stackdump
+
+# macOS
+.DS_Store
+.DS_Store?
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# -----------------------------------------------------------------------------
+# 11. LOGS / TEMP / SCRATCH
+# -----------------------------------------------------------------------------
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+tmp/
+temp/
+scratch/
+output/
+outputs/
+
+# -----------------------------------------------------------------------------
+# 12. LARGE / PRIVATE DATA
+#     The sample PDFs under "part-2/document loaders/" are intentionally
+#     tracked because the demo scripts read them. Add your own private
+#     documents below or drop them in a `data/private/` folder.
+# -----------------------------------------------------------------------------
+data/private/
+private/
+*.csv.gz
+*.parquet

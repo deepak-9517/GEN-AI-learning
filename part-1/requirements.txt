@@ -1,0 +1,11 @@
+# Core LangChain
+langchain>=1.3
+
+# Provider integrations (one per API key in your .env)
+langchain-groq>=1.1
+langchain-google-genai>=4.2
+langchain-mistralai>=1.1
+langchain-huggingface>=1.2
+
+# Loads variables from your .env file
+python-dotenv>=1.0
